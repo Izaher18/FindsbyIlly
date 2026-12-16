@@ -1,45 +1,38 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/config/site";
+import { hasAffiliateLinks } from "@/lib/content";
 import { seo } from "@/lib/seo";
 import { Intro } from "@/components/editorial";
 
 const contact = <a href={`mailto:${site.email}`}>{site.email}</a>;
-const pages = [
+const pages = (affiliate: boolean) => [
   {
     slug: "about",
     title: "About The Find Vault",
-    description: "A collection of practical, stylish things that make everyday life a little better.",
+    description: "We curate practical finds and buying guides for home, work, travel and everyday life.",
     body: (
-      <>
-        <h2>Start with the everyday</h2>
-        <p>
-          A desk that disappears at dinnertime. A shared bathroom down the hall. A suitcase that needs to
-          work for a week. The Find Vault starts with ordinary situations like these and looks for things
-          that fit.
+      <div className="mt-6 text-sm leading-6 text-muted [&_a]:underline [&_a]:underline-offset-4">
+        <details className="border-y border-line">
+          <summary className="py-3 font-medium text-forest">How we choose our finds</summary>
+          <p>
+            We start with a specific need, like a work setup that packs away before dinner. We consider
+            space, versatility, style and value. Our <Link href="/guides">buying guides</Link> explain
+            the trade-offs, including when it makes sense to use what you already own.
+          </p>
+          <p className="mt-3 mb-4">
+            A feature doesn’t imply hands-on testing. Our generated editorial illustrations show the type
+            of item, not its exact appearance. Check the retailer’s photos before buying.
+          </p>
+        </details>
+        <p className="mt-5">
+          {affiliate
+            ? "We may earn a commission from some links."
+            : "We don’t earn commissions on these finds."}{" "}
+          Read our <Link href="/affiliate-disclosure">affiliate disclosure</Link> or{" "}
+          <Link href="/contact">contact us</Link>.
         </p>
-        <h2>How we choose finds</h2>
-        <p>
-          Each selection starts with a specific use. We consider how much space it needs, what it might
-          replace, how it looks alongside other pieces and what a shopper should check before buying.
-          Practicality, versatility and value matter more than novelty.
-        </p>
-        <p>
-          Our <Link href="/guides">buying guides</Link> explain the trade-offs behind a choice. Sometimes
-          the best solution is to rearrange what you already own or leave something off your list.
-        </p>
-        <h2>Editorial principles</h2>
-        <p>
-          Being featured here is not a claim of hands-on testing. We don’t invent reviews, star ratings
-          or discounts. Editorial scenes illustrate ideas and may include generated imagery. Check the
-          exact item on the retailer’s page.
-        </p>
-        <p>
-          Some links earn a commission. Paid placements, if any, are labeled separately from editorial
-          selections. Read our <Link href="/affiliate-disclosure">affiliate disclosure</Link> or{" "}
-          <Link href="/contact">get in touch</Link> with a correction.
-        </p>
-      </>
+      </div>
     ),
   },
   {
@@ -63,14 +56,14 @@ const pages = [
   {
     slug: "affiliate-disclosure",
     title: "Affiliate Disclosure",
-    description: site.disclosure,
+    description: affiliate ? site.disclosure : site.independentNotice,
     body: (
       <>
-        <h2>How affiliate links work</h2>
+        <h2>How our links work</h2>
         <p>
-          The Find Vault participates in the Amazon Associates Program. When you follow a “View on
-          Amazon” link and make a qualifying purchase, we may receive a commission at no extra cost to
-          you.
+          {affiliate
+            ? "Some links on The Find Vault are Amazon Associates links. When you follow a link marked with a commission disclosure and make a qualifying purchase, we may receive a commission at no extra cost to you."
+            : "Our “View on Amazon” links are ordinary product links. If we add affiliate links in the future, we’ll identify them near the relevant recommendations and update this page."}
         </p>
         <p>
           The link takes you directly to Amazon in a new tab. Amazon handles pricing, availability,
@@ -79,8 +72,8 @@ const pages = [
         </p>
         <h2>Editorial choices</h2>
         <p>
-          Affiliate links are a way to earn revenue from editorial recommendations. A commission does not
-          mean a brand paid for a feature. Any sponsored placement will be explicitly identified as such.
+          Product selections are editorial. Any paid placement will be labeled separately. The artwork
+          illustrates shopping ideas and is not supplied by Amazon.
         </p>
         <p>For questions about a link or partnership, email {contact}.</p>
       </>
@@ -119,9 +112,10 @@ const pages = [
         )}
         <h2>Other sites and email</h2>
         <p>
-          When you visit Amazon through an affiliate link, Amazon may use cookies or other identifiers to
-          attribute purchases and report commissions. Pinterest sharing sends the page URL, image URL and
-          description to Pinterest when you follow the link. Their privacy policies apply on their sites.
+          Amazon may use cookies or other identifiers when you follow a product link.{" "}
+          {affiliate && "These may be used to attribute purchases and report commissions. "}
+          Pinterest sharing sends the page URL, image URL and description to Pinterest when you follow
+          the link. Their privacy policies apply on their sites.
         </p>
         <p>
           If you email us, we receive your address and what you include. We use this information to
@@ -155,9 +149,8 @@ const pages = [
           safety information with the retailer. Your order is governed by the retailer’s terms.
         </p>
         <p>
-          We may earn commissions through links as described in our{" "}
-          <Link href="/affiliate-disclosure">affiliate disclosure</Link>. We do not control third-party
-          sites or their content.
+          Our <Link href="/affiliate-disclosure">affiliate disclosure</Link> explains how we use shopping
+          links. We do not control third-party sites or their content.
         </p>
         <h2>Content and availability</h2>
         <p>
@@ -174,15 +167,25 @@ const pages = [
   },
 ];
 type Props = { params: Promise<{ info: string }> };
-const lookup = (slug: string) => pages.find((p) => p.slug === slug) ?? notFound();
+const lookup = async (slug: string) =>
+  pages(await hasAffiliateLinks()).find((p) => p.slug === slug) ?? notFound();
 export const dynamicParams = false;
-export const generateStaticParams = () => pages.map(({ slug }) => ({ info: slug }));
+export const generateStaticParams = () => pages(false).map(({ slug }) => ({ info: slug }));
 export async function generateMetadata({ params }: Props) {
-  const p = lookup((await params).info);
+  const p = await lookup((await params).info);
   return seo(`/${p.slug}`, p.title, p.description);
 }
 export default async function Information({ params }: Props) {
-  const p = lookup((await params).info);
+  const p = await lookup((await params).info);
+  if (p.slug === "about") {
+    return (
+      <article className="mx-auto max-w-xl px-6 py-14 sm:py-20">
+        <h1 className="text-3xl">{p.title}</h1>
+        <p className="mt-4">{p.description}</p>
+        {p.body}
+      </article>
+    );
+  }
   return (
     <article className="wrap pb-16">
       <Intro title={p.title} description={p.description} />

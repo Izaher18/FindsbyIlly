@@ -15,7 +15,7 @@ export function matches(value: string, query: string) {
     .every((word) => text.includes(word));
 }
 const terms = (p: Product) =>
-  [p.name, categoryFor(p.category)?.name, p.description, ...p.tags].join(" ");
+  [p.name, p.asin, p.slug, categoryFor(p.category)?.name, p.description, ...p.tags].join(" ");
 
 export function filterProducts(
   products: Product[],

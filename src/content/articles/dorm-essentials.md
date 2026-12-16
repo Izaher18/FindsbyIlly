@@ -12,7 +12,7 @@ seoDescription: "Check what housing provides, coordinate with your roommate, and
 pinterestTitle: "What to Pack for a College Dorm and What Can Wait"
 pinterestDescription: "A practical dorm packing guide for shared bathrooms, laundry runs, late study nights, and a comfortable first night on campus."
 status: "draft"
-relatedProducts: ["025", "026"]
+relatedProducts: ["find-025", "find-026"]
 relatedArticles: ["student-gifts", "travel-accessories"]
 ---
 
@@ -36,7 +36,7 @@ For a second set of sheets, consider your laundry habits. If getting to a washer
 
 For a hall bathroom, choose a shower caddy by the largest bottle you actually use. A tall pump bottle should sit upright without tipping the whole thing over. Look for drainage at the bottom and a handle you can hang on a hook. A soft mesh bag takes up little room between showers; a rigid basket stands on its own when the only available surface is a bench.
 
-[[product:025]]
+[[product:find-025]]
 
 Keep dry clothes and your room key separate from the wet bottles. A robe with a secure pocket solves the key problem on the walk back. Pack shower shoes that can dry between uses, and work out where you’ll hang your towel at full length. If you’re considering an over-door hook, check that the door can still close properly and that housing permits it.
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { site, absolute } from "@/config/site";
 import { categoryFor } from "@/data/categories";
 import { getArticles, getProducts } from "@/lib/content";
+import { earnsCommission } from "@/lib/affiliate";
 import { Breadcrumbs, JsonLd, seo } from "@/lib/seo";
 import { ArticleBody } from "@/components/articles/body";
 import { Guides, SectionTitle } from "@/components/editorial";
@@ -94,7 +95,7 @@ export default async function Guide({ params }: Props) {
             <Pin data={pin} />
             <CopyLink path={path} />
           </div>
-          {(related.length > 0 || embedded.length > 0) && (
+          {[...related, ...embedded].some(earnsCommission) && (
             <p className="fine-print">
               {site.disclosure}{" "}
               <Link className="underline" href="/affiliate-disclosure">

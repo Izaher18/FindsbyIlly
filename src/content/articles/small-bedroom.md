@@ -13,7 +13,7 @@ seoDescription: "Make a small bedroom easier to move through with bed placement 
 pinterestTitle: "Small Bedroom Layout Ideas for More Breathing Room"
 pinterestDescription: "Try these bedroom fixes before buying smaller furniture. Learn where to put the bed, what belongs under it and how to keep the clothes chair clear."
 status: "draft"
-relatedProducts: ["006", "007"]
+relatedProducts: ["find-006", "find-007"]
 relatedArticles: ["minimalist-desk", "cozy-apartment"]
 ---
 
@@ -43,7 +43,7 @@ Measure the lowest point beneath the frame, including any support rails, and the
 
 Reserve the easiest storage spot for clothes in limbo: the cardigan you'll wear again, the jeans that don't need washing yet. A hook behind the door works for a jacket. For folded pieces, a woven basket tucked under a console or on a low closet shelf keeps them separate from laundry.
 
-[[product:006]]
+[[product:find-006]]
 
 Run a hand around the inside of a basket before trusting it with knitwear, or choose one with a smooth lining. Measure across the widest part, handles included. A basket that sticks out past the shelf puts an obstacle right back in your path.
 

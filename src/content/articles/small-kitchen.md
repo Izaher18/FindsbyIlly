@@ -12,7 +12,7 @@ seoDescription: "Find small kitchen tools that suit your meals, sink and cabinet
 pinterestTitle: "Small Apartment Kitchen Finds That Leave Room for Dinner"
 pinterestDescription: "Short on counter space? Use these practical checks to pick a cutting board, bowls and everyday kitchen gadgets that fit your apartment."
 status: "draft"
-relatedProducts: ["021", "022"]
+relatedProducts: ["find-021", "find-022"]
 relatedArticles: ["organize-desk", "everyday-tech"]
 ---
 
@@ -32,7 +32,7 @@ For storage, look for a vertical slot beside the baking sheets where the board c
 
 One big bowl, one medium bowl and a small one can take a meal from prep to table. Whisk a dressing in the large bowl before adding greens, toss warm potatoes with herbs in the medium one and use the smallest for olives. When company comes, you already own serving dishes.
 
-[[product:021]]
+[[product:find-021]]
 
 Look closely at the shape of a nesting set. A broad base helps a bowl stay put while you whisk. High sides keep flour contained, but a tall stack may mean moving a cabinet shelf. Check the width across the rims, including any handles or spouts, against the actual opening between the door hinges.
 

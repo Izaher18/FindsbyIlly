@@ -12,7 +12,7 @@ seoDescription: "Choose a useful college gift around the student’s actual week
 pinterestTitle: "Thoughtful College Student Gifts for Everyday Life"
 pinterestDescription: "Find practical gift ideas for commuters, dorm residents, and students in their first apartments, with personal touches for each one."
 status: "draft"
-relatedProducts: ["033", "034"]
+relatedProducts: ["find-033", "find-034"]
 relatedArticles: ["dorm-essentials", "carry-on"]
 ---
 
@@ -26,7 +26,7 @@ A notebook sounds simple until you stand in front of a shelf full of them. Start
 
 Size matters, too. A pocket notebook is handy for jotting down questions during a museum visit. For working through equations at a desk, a larger page leaves room to follow the whole calculation. If the student takes a lab course with a required notebook format, ask for the supply list before buying.
 
-[[product:033]]
+[[product:find-033]]
 
 Tuck a handwritten note between the cover and the first page. Write down a question you’d love to hear them answer the next time you talk, perhaps about the project they spent all of Thanksgiving explaining. They get a reminder that you were listening and a fresh first page to use however they like.
 

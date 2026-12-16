@@ -4,6 +4,7 @@ import { site, absolute } from "@/config/site";
 import { categoryFor } from "@/data/categories";
 import { collections } from "@/data/collections";
 import { getArticles, getProducts } from "@/lib/content";
+import { earnsCommission } from "@/lib/affiliate";
 import { Breadcrumbs, JsonLd, seo } from "@/lib/seo";
 import { Guides, SectionTitle } from "@/components/editorial";
 import { Grid, Amazon } from "@/components/products/cards";
@@ -52,7 +53,7 @@ export default async function Product({ params }: Props) {
             "@type": "Product",
             name: p.name,
             description: p.description,
-            image: [p.image, ...p.additionalImages].map(absolute),
+            image: p.illustration ? undefined : [p.image, ...p.additionalImages].map(absolute),
             url: absolute(path),
             category: category.name,
             identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: p.asin },
@@ -72,13 +73,15 @@ export default async function Product({ params }: Props) {
             <Amazon product={p} />
             <Favorite name={p.name} id={p.id} full />
           </div>
-          <p className="fine-print">
-            {!p.published && "Demo product. Purchasing is disabled. "}
-            {site.disclosure}{" "}
-            <Link href="/affiliate-disclosure" className="underline">
-              Learn more
-            </Link>
-          </p>
+          {!p.published && <p className="fine-print">Private preview. Purchasing is disabled.</p>}
+          {earnsCommission(p) && (
+            <p className="fine-print">
+              {site.disclosure}{" "}
+              <Link href="/affiliate-disclosure" className="underline">
+                Learn more
+              </Link>
+            </p>
+          )}
           <div className="my-6 flex flex-wrap gap-6">
             <Pin data={{ ...p, title: p.name, path }} />
             <CopyLink path={path} />

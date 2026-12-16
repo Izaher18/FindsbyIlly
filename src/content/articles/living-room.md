@@ -12,7 +12,7 @@ seoDescription: "Refresh your living room without replacing the sofa. Get practi
 pinterestTitle: "Simple Living Room Upgrades That Keep Your Favorite Sofa"
 pinterestDescription: "Rearrange chairs for conversation, try a better spot for the rug and style a coffee table you can still use for games, snacks and movie nights."
 status: "draft"
-relatedProducts: ["008", "005"]
+relatedProducts: ["find-008", "find-005"]
 relatedArticles: ["cozy-apartment", "small-bedroom"]
 ---
 
@@ -42,7 +42,7 @@ On a quiet afternoon, a coffee table is a lovely spot for a stack of photography
 
 Choose the tray by working backward from where you'll set it down. If its second home is a narrow shelf, measure that shelf first. Look for easy handholds, a flat bottom and a rim high enough to keep the remote from sliding off as you carry it. A wood serving tray brings a warm grain to a glass or stone table.
 
-[[product:008]]
+[[product:find-008]]
 
 Keep one corner of the table free for a cup and the book you're actually reading. If the seats at either end of a long sofa are too far away to reach that corner, a small side table between the sofa and chair can serve both.
 

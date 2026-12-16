@@ -12,7 +12,7 @@ seoDescription: "Organize your cabin bag for an international flight, including 
 pinterestTitle: "What to Pack in a Carry-On for an International Flight"
 pinterestDescription: "Plan what goes under the seat, what can go overhead, and what to check before leaving for an international trip."
 status: "draft"
-relatedProducts: ["019", "017"]
+relatedProducts: ["find-019", "find-017"]
 relatedArticles: ["travel-accessories", "student-gifts"]
 ---
 
@@ -32,7 +32,7 @@ Check official government guidance for the passport you’ll travel on, your des
 
 A passport holder should let you remove the passport easily when an officer or a scanner needs the bare document. Choose a slim design that fits inside a zipped compartment you can reach without setting your bag down. If you’re carrying documents for several family members, different colored covers can save some shuffling.
 
-[[product:019]]
+[[product:find-019]]
 
 Keep the next boarding pass at the front, followed by any documents you may need at the border. Save the address of your first night’s lodging, its phone number, and the route from the airport offline. A printed copy is useful if your phone runs out of power before you’ve found the right bus stop.
 

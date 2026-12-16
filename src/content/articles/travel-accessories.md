@@ -12,7 +12,7 @@ seoDescription: "Pick useful travel gear for your itinerary with tips on packing
 pinterestTitle: "15 Travel Accessories That Earn Their Space in a Bag"
 pinterestDescription: "Choose what to bring for early departures, long journeys, small hotel rooms, and days out with this practical travel gear list."
 status: "draft"
-relatedProducts: ["017", "018"]
+relatedProducts: ["find-017", "find-018"]
 relatedArticles: ["carry-on", "dorm-essentials"]
 ---
 
@@ -28,7 +28,7 @@ Measure the flat space inside your suitcase, allowing for the channels that hous
 
 Keep the things you reach for in transit together: earbuds, charging cable, lip balm, and a pen. A textured zipper pull helps you fish the pouch out of a dark backpack. Look for a lining that contrasts with your cables so you can tell at a glance what’s missing.
 
-[[product:018]]
+[[product:find-018]]
 
 ## 3. A luggage tag with a privacy flap
 

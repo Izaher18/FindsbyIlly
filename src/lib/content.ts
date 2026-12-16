@@ -5,7 +5,7 @@ import matter from "gray-matter";
 import { products, type Product } from "@/data/products";
 import { articleSchema, productSchema } from "./schema";
 import { remoteProducts } from "./supabase";
-import { isAmazonLink } from "./affiliate";
+import { amazonDestination, earnsCommission } from "./affiliate";
 
 export const preview = process.env.NODE_ENV === "development" && process.env.PREVIEW_CONTENT !== "false";
 
@@ -17,7 +17,7 @@ export function publicProducts(input: unknown[]): Product[] {
   return input.flatMap((row) => {
     if (!row || typeof row !== "object" || !("published" in row) || row.published !== true) return [];
     const product = productSchema.parse(row);
-    if (!isAmazonLink(product.amazonUrl)) return [];
+    if (!amazonDestination(product)) return [];
     const images = [product.image, ...product.additionalImages, product.pinterestImage].filter(
       (s): s is string => !!s,
     );
@@ -37,17 +37,18 @@ export function publicProducts(input: unknown[]): Product[] {
 }
 
 export const getProducts = cache(async () => {
+  if (preview && process.env.PREVIEW_DEMOS === "true") {
+    return (await import("@/data/demo/products")).demoProducts.map((p) =>
+      productSchema.parse({ ...p, id: `find-${p.id}` }),
+    );
+  }
   const live = publicProducts([...products, ...(await remoteProducts())]);
-  const demos = preview
-    ? (await import("@/data/demo/products")).demoProducts.map((p) => productSchema.parse(p))
-    : [];
   const drafts = preview
     ? products
         .filter((p) => !live.some((l) => l.id === p.id))
         .map((p) => productSchema.parse({ ...p, published: false, amazonUrl: "" }))
     : [];
-  const local = [...live, ...drafts];
-  const all = [...local, ...demos.filter((d) => !local.some((p) => p.slug === d.slug))];
+  const all = [...live, ...drafts];
   unique(
     all.map((p) => p.slug),
     "product slug",
@@ -58,6 +59,8 @@ export const getProducts = cache(async () => {
   );
   return all.sort((a, b) => b.dateAdded.localeCompare(a.dateAdded));
 });
+
+export const hasAffiliateLinks = cache(async () => (await getProducts()).some(earnsCommission));
 
 export const getArticles = cache(() => {
   const folder = path.join(process.cwd(), "src/content/articles");

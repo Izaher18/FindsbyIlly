@@ -14,9 +14,15 @@ export function Gallery({ product: p }: { product: Product }) {
         priority
         linked={false}
         data={{ ...p, image: images[active], title: p.name, path: `/products/${p.slug}` }}
-        alt={`${p.name}${active ? `, view ${active + 1}` : ""}`}
+        alt={`${p.illustration && !active ? "Editorial illustration for " : ""}${p.name}${active ? `, view ${active + 1}` : ""}`}
         sizes="(max-width:760px) 90vw, 44vw"
       />
+      {p.illustration && active === 0 && (
+        <p className="fine-print text-center">
+          Editorial illustration, not a product photo. See Amazon for the exact design, color and
+          contents.
+        </p>
+      )}
       {images.length > 1 && (
         <div className="mt-4 flex flex-wrap gap-3">
           {images.map((image, i) => (

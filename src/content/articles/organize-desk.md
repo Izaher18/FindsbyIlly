@@ -12,7 +12,7 @@ seoDescription: "Clear a useful work surface, give papers a route off the desk a
 pinterestTitle: "How to Clear Your Desk Without Buying More Bins"
 pinterestDescription: "Make room for a notebook, tame loose cords and decide what belongs within reach with this practical desk organization routine."
 status: "draft"
-relatedProducts: ["003", "004"]
+relatedProducts: ["find-003", "find-004"]
 relatedArticles: ["work-from-home", "small-kitchen"]
 ---
 
@@ -40,7 +40,7 @@ Give occasional supplies a home within a chair swivel or a short walk. Reserve t
 
 A mat can quiet the knock of a keyboard on a hard surface and keep a mouse moving smoothly across a desk with pronounced wood grain. It can also introduce a raised edge right under your writing hand.
 
-[[product:003]]
+[[product:find-003]]
 
 Mark out the proposed corners with scraps of paper. Try the layout with your notebook open to a left-hand page, then a right-hand one. If the book straddles the edge, go wide enough to support the whole thing or small enough to leave a separate writing area on bare wood.
 

@@ -27,6 +27,8 @@ export const productSchema = z.object({
   name: text,
   longDescription: text,
   additionalImages: z.array(image),
+  listingUrl: z.string().optional(),
+  illustration: z.boolean().optional(),
   amazonUrl: z.string(),
   asin: z.string(),
   tags: z.array(text),

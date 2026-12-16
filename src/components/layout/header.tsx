@@ -14,7 +14,6 @@ const links = [
   ["Collections", "/collections"],
   ["Buying Guides", "/guides"],
   ["Gift Guides", "/gift-guides"],
-  ["About", "/about"],
 ];
 
 export function Header() {

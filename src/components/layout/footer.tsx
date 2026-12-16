@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories } from "@/data/categories";
 import { site } from "@/config/site";
+import { hasAffiliateLinks } from "@/lib/content";
 import { Brand } from "./brand";
 import { Pinterest, Pin } from "../ui/share";
 
@@ -38,7 +39,8 @@ export function PinterestLink() {
   );
 }
 
-export function Footer() {
+export async function Footer() {
+  const affiliate = await hasAffiliateLinks();
   return (
     <footer className="footer">
       <div className="wrap">
@@ -79,7 +81,7 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </span>
-          <span>{site.disclosure}</span>
+          <span>{affiliate ? site.disclosure : site.independentNotice}</span>
         </div>
       </div>
     </footer>

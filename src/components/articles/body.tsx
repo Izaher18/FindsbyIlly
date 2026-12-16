@@ -3,6 +3,7 @@ import Image from "next/image";
 import Markdown from "react-markdown";
 import type { Product } from "@/data/products";
 import { site } from "@/config/site";
+import { earnsCommission } from "@/lib/affiliate";
 import { Amazon } from "../products/cards";
 
 function EmbeddedFind({ product: p }: { product: Product }) {
@@ -10,7 +11,13 @@ function EmbeddedFind({ product: p }: { product: Product }) {
   return (
     <aside className="embedded">
       <Link href={path}>
-        <Image src={p.image} width={148} height={148} alt={p.name} className="rounded-md" />
+        <Image
+          src={p.image}
+          width={148}
+          height={148}
+          alt={p.illustration ? `Illustration for ${p.name}` : p.name}
+          className="rounded-md"
+        />
       </Link>
       <div>
         <Link href={path} className="font-serif text-xl font-medium">
@@ -23,7 +30,7 @@ function EmbeddedFind({ product: p }: { product: Product }) {
           </Link>
           <Amazon product={p} compact />
         </div>
-        {p.published && <small className="fine-print">{site.disclosure}</small>}
+        {earnsCommission(p) && <small className="fine-print">{site.disclosure}</small>}
       </div>
     </aside>
   );

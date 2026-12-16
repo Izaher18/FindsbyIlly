@@ -12,7 +12,7 @@ seoDescription: "Choose a desk, chair, laptop stand, lighting and accessories th
 pinterestTitle: "10 Minimalist Desk Essentials Worth Making Room For"
 pinterestDescription: "Planning a small home office? Try these simple checks for screen height, keyboard space, lighting and cord placement before buying desk accessories."
 status: "draft"
-relatedProducts: ["001", "002"]
+relatedProducts: ["find-001", "find-002"]
 relatedArticles: ["small-bedroom", "cozy-apartment"]
 ---
 
@@ -38,7 +38,7 @@ If you keep dipping your head to read, experiment with raising the display. Aim 
 
 Choose a stand that supports your laptop's size and weight without covering its vents. On a shallow desk, check the base dimensions against the space behind your keyboard. A broad front lip can also get in the way when you close the lid.
 
-[[product:001]]
+[[product:find-001]]
 
 ## 4. A keyboard suited to your shortcuts
 

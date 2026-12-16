@@ -5,21 +5,21 @@ import { site } from "@/config/site";
 import { categoryFor } from "@/data/categories";
 import type { Product } from "@/data/products";
 import { track } from "@/lib/analytics";
-import { isAmazonLink } from "@/lib/affiliate";
+import { amazonDestination, earnsCommission } from "@/lib/affiliate";
 import { Favorite } from "./favorites";
 import { Photo } from "../ui/photo";
 
 export function Amazon({ product: p, compact = false }: { product: Product; compact?: boolean }) {
-  const enabled = p.published && isAmazonLink(p.amazonUrl);
+  const destination = amazonDestination(p);
   const label = (
     <>
       View on Amazon <ArrowUpRight size={16} />
     </>
   );
   const style = compact ? "amazon-link" : "btn primary";
-  if (!enabled)
+  if (!destination)
     return (
-      <button disabled className={style} title="Affiliate link not provided">
+      <button disabled className={style} title="No published listing">
         {label}
       </button>
     );
@@ -27,8 +27,8 @@ export function Amazon({ product: p, compact = false }: { product: Product; comp
     <a
       className={style}
       target="_blank"
-      rel="sponsored nofollow noopener noreferrer"
-      href={p.amazonUrl}
+      rel={destination.affiliate ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
+      href={destination.href}
       onClick={() => track("amazon_click", p.id)}
     >
       {label}
@@ -45,6 +45,7 @@ export function ProductCard({ product: p, priority = false }: { product: Product
           className="aspect-square"
           priority={priority}
           data={{ ...p, title: p.name, path }}
+          alt={p.illustration ? `Editorial illustration for ${p.name}` : p.name}
           sizes="(max-width:760px) 46vw, (max-width:1100px) 31vw, 23vw"
         />
         <Favorite id={p.id} name={p.name} />
@@ -60,7 +61,7 @@ export function ProductCard({ product: p, priority = false }: { product: Product
         <Link href={path}>View Details</Link>
         <Amazon product={p} compact />
       </div>
-      {p.published && <small className="fine-print">{site.disclosure}</small>}
+      {earnsCommission(p) && <small className="fine-print">{site.disclosure}</small>}
     </article>
   );
 }

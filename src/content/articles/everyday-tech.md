@@ -12,7 +12,7 @@ seoDescription: "Choose a portable charger, cables, wall adapter and other every
 pinterestTitle: "Everyday Tech Essentials for Your Bag and Bedside"
 pinterestDescription: "Learn what to check before buying a power bank, why similar cables do different jobs and which accessories deserve space in your bag."
 status: "draft"
-relatedProducts: ["010", "011"]
+relatedProducts: ["find-010", "find-011"]
 relatedArticles: ["work-from-home", "organize-desk"]
 ---
 
@@ -26,7 +26,7 @@ Think about the last time you went looking for an outlet away from home. Did you
 
 For the occasional rescue, give weight and shape as much attention as battery capacity. A slim charger that sits comfortably behind your phone lets you hold both while following directions. If it's going in a small crossbody bag, account for the extra room a cable needs to bend at the plug.
 
-[[product:010]]
+[[product:find-010]]
 
 For longer outings, look at the energy rating in watt-hours if it's listed. It gives you a common basis for comparing batteries rated at different voltages. Dividing a power bank's advertised milliamp-hours by your phone battery's milliamp-hours won't tell you exactly how many charges you'll get. Voltage conversion uses some energy, and your phone may be drawing power as you charge it.
 

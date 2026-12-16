@@ -13,7 +13,7 @@ seoDescription: "Make a rental feel warmer with lamps, secondhand finds, familia
 pinterestTitle: "Cozy Apartment Ideas for a Small Decorating Budget"
 pinterestDescription: "Borrow a lamp from the bedroom, frame a favorite recipe or give your kitchen table a little evening glow. Start with the things you already own."
 status: "draft"
-relatedProducts: ["005", "007"]
+relatedProducts: ["find-005", "find-007"]
 relatedArticles: ["small-bedroom", "living-room"]
 ---
 
@@ -51,7 +51,7 @@ Even a table that doubles as a desk deserves an evening off. Slide the day's pap
 
 A single stem in a ceramic vase can stay on the table between meals. For a tiny table, look for a steady base, a narrow opening that will hold a stem upright and a height that lets you see the person opposite.
 
-[[product:005]]
+[[product:find-005]]
 
 Check whether the vessel is meant to hold water. If it's decorative only, slip a small glass inside or use dried grasses. An empty bottle with a shape you like can do the same job for free.
 

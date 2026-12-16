@@ -4,7 +4,7 @@ import { Shelf } from "@/components/products/shelf";
 import { Intro } from "@/components/editorial";
 
 const description =
-  "Browse the latest finds across home, tech, travel, personal style and everyday life.";
+  "Explore our illustrated shopping edit. Open a find for selection tips, or visit Amazon for the exact product photos and options.";
 export const metadata = seo("/shop", "Shop All Finds", description);
 export default async function Shop() {
   return (

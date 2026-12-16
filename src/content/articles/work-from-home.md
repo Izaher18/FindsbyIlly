@@ -12,7 +12,7 @@ seoDescription: "Set up a comfortable home office with practical guidance on sea
 pinterestTitle: "A Work-From-Home Setup That Fits Your Daily Routine"
 pinterestDescription: "Arrange your chair, keyboard, laptop and lighting in a sensible order, then make the space easy to use for focused work and calls."
 status: "draft"
-relatedProducts: ["001", "009"]
+relatedProducts: ["find-001", "find-009"]
 relatedArticles: ["organize-desk", "everyday-tech"]
 ---
 
@@ -34,7 +34,7 @@ A laptop joins two things that often belong at different heights. For long sessi
 
 Now raise the screen. Start with the top of the display around eye level or a little below, roughly an arm's length away. Open a document you use every day and adjust the text size until you can read it while sitting back. If you wear progressive lenses, a lower screen may feel more natural.
 
-[[product:001]]
+[[product:find-001]]
 
 When choosing an adjustable stand, compare its footprint with the space behind your keyboard. Check that the supports suit your laptop's size and weight, leave its vents clear and allow the lid to open to the angle you need. For a desk you pack away each evening, look at the folded dimensions as well.
 
